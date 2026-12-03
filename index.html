@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tel-Eats | Direktori Kuliner & Budgeting Mahasiswa Tel-U</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="fa-solid fa-utensils me-2"></i>Tel-Eats
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-medium" href="#katalog">Katalog Warung</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-medium" href="#tools-section">Gacha & Budget</a>
+                    </li>
+                    <li class="nav-item mt-2 mt-lg-0">
+                        <button class="btn btn-warning text-dark fw-bold rounded-pill px-3 btn-sm" data-bs-toggle="modal" data-bs-target="#serviceDeskModal">
+                            <i class="fa-solid fa-bullhorn me-1"></i>Lapor / Usulkan Warung
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section py-5">
+        <div class="container py-lg-4 text-center">
+            <span class="badge rounded-pill px-3 py-2 mb-3 hero-pill">
+                <i class="fa-solid fa-location-dot me-1"></i>Direktori Kuliner Asli Sekitar Telkom University
+            </span>
+            <h1 class="display-4 fw-bold text-uppercase mb-3">
+                Makan Enak, <span>Harga Jujur,</span> Anti Bingung.
+            </h1>
+            <p class="lead mx-auto mb-4 hero-subtitle">
+                Temukan warung makan asli hasil survei langsung di area Tel-U lengkap dengan daftar menu terbaru, foto menu fisik, jarak real-time, dan kalkulator budget mahasiswa.
+            </p>
+
+            <div class="d-flex flex-wrap justify-content-center gap-3 mb-4">
+                <div class="stat-pill">
+                    <span id="stat-warung" class="stat-num">0</span>
+                    <span class="stat-label">Warung Tersurvei</span>
+                </div>
+                <div class="stat-pill">
+                    <span id="stat-menu" class="stat-num">0+</span>
+                    <span class="stat-label">Pilihan Menu</span>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                <a href="#katalog" class="btn btn-warning text-dark btn-lg rounded-pill px-4 fw-bold hover-lift">
+                    <i class="fa-solid fa-magnifying-glass me-2"></i>Jelajahi Warung
+                </a>
+                <button id="btn-lokasi" class="btn btn-outline-light btn-lg rounded-pill px-4 fw-semibold hover-lift">
+                    <i class="fa-solid fa-location-crosshairs me-2"></i>Urutkan Terdekat
+                </button>
+            </div>
+            <p id="status-lokasi" class="mt-3 small mb-0 text-white-50"></p>
+        </div>
+    </header>
+
+    <div class="tel-marquee">
+        <div class="tel-marquee-track">
+            <span>SURVEI ASLI AREA TEL-U</span> •
+            <span>HARGA RAMAH MAHASISWA</span> •
+            <span>FREE REFILL NASI</span> •
+            <span>WARUNG BUKA 24 JAM</span> •
+            <span>GACHA MAKAN SIANG</span> •
+            <span>SURVEI ASLI AREA TEL-U</span> •
+            <span>HARGA RAMAH MAHASISWA</span> •
+            <span>FREE REFILL NASI</span> •
+            <span>WARUNG BUKA 24 JAM</span> •
+            <span>GACHA MAKAN SIANG</span> •
+        </div>
+    </div>
+
+    <main class="py-5">
+        <section id="katalog" class="container mb-5">
+            <div class="row g-3 align-items-center mb-3">
+                <div class="col-lg-6">
+                    <h2 class="fw-bold text-uppercase mb-1 section-title">Katalog Warung</h2>
+                    <p id="result-count" class="text-muted small mb-0">Memuat data warung...</p>
+                </div>
+                <div class="col-lg-6">
+                    <div class="d-flex gap-2">
+                        <div class="input-group search-box">
+                            <span class="input-group-text bg-transparent border-0 text-danger">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </span>
+                            <input type="text" id="searchInput" class="form-control border-0 bg-transparent shadow-none" placeholder="Cari warung, menu, atau area (misal: ayam, 24 jam, sukabirus)...">
+                        </div>
+                        <button class="btn btn-danger rounded-pill px-3 fw-semibold flex-shrink-0 position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#filterDrawer">
+                            <i class="fa-solid fa-sliders me-1"></i>Filter
+                            <span id="active-filter-badge" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-warning text-dark d-none">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="quick-filters" class="d-flex flex-wrap gap-2 mb-4">
+                <button class="filter-chip active" data-quick="all">Semua</button>
+                <button class="filter-chip" data-quick="open"><i class="fa-solid fa-clock me-1"></i>Buka Sekarang</button>
+                <button class="filter-chip" data-quick="under15k"><i class="fa-solid fa-tag me-1"></i>Mulai &le; 15rb</button>
+                <button class="filter-chip" data-quick="refill"><i class="fa-solid fa-bowl-rice me-1"></i>Nasi Unlimited</button>
+                <button class="filter-chip" data-quick="qris"><i class="fa-solid fa-qrcode me-1"></i>QRIS</button>
+                <button class="filter-chip" data-quick="delivery"><i class="fa-solid fa-motorcycle me-1"></i>Delivery</button>
+            </div>
+
+            <div id="warung-container" class="row g-4"></div>
+
+            <div id="empty-state" class="text-center py-5 d-none">
+                <i class="fa-solid fa-plate-wheat display-3 text-danger opacity-50 mb-3"></i>
+                <h4 class="fw-bold">Warung Tidak Ditemukan</h4>
+                <p class="text-muted small mb-3">Coba ubah kata kunci pencarian atau reset filter yang aktif.</p>
+                <button onclick="resetAllFilters()" class="btn btn-danger rounded-pill px-4">Reset Semua Filter</button>
+            </div>
+        </section>
+
+        <section id="tools-section" class="container pt-3">
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="info-box h-100 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                            <div>
+                                <h3 class="fw-bold text-uppercase mb-0 section-title">
+                                    <i class="fa-solid fa-dice me-2"></i>Gacha Makan
+                                </h3>
+                                <p class="small text-muted mb-0">Masih bingung mau makan apa? Biar Tel-Eats yang pilihkan.</p>
+                            </div>
+                            <div class="btn-group btn-group-sm">
+                                <button id="mode-warung" class="btn gacha-mode-btn active" onclick="setGachaMode('warung')">Warung</button>
+                                <button id="mode-menu" class="btn gacha-mode-btn" onclick="setGachaMode('menu')">Menu</button>
+                            </div>
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-sm-7">
+                                <input type="number" id="gachaBudgetInput" class="form-control form-control-sm rounded-pill px-3" placeholder="Batas budget maksimal (opsional)">
+                            </div>
+                            <div class="col-sm-5 d-flex align-items-center">
+                                <div class="form-check form-switch mb-0">
+                                    <input class="form-check-input" type="checkbox" id="gachaOnlyOpen" checked>
+                                    <label class="form-check-label small fw-medium" for="gachaOnlyOpen">Hanya yang buka</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="slot-box" class="slot-machine-box mb-3 flex-grow-1">
+                            <i class="fa-solid fa-utensils fs-1 mb-2 text-warning"></i>
+                            <div class="fw-bold fs-5">Siap Mengacak Pilihanmu?</div>
+                            <p class="small mb-0 opacity-75">Klik tombol di bawah untuk mulai Gacha.</p>
+                        </div>
+
+                        <button id="btn-start-gacha" onclick="startGacha()" class="btn btn-danger btn-lg w-100 rounded-pill fw-bold hover-lift">
+                            <i class="fa-solid fa-shuffle me-2"></i>Mulai Gacha Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="info-box h-100 d-flex flex-column">
+                        <h3 class="fw-bold text-uppercase mb-1 section-title">
+                            <i class="fa-solid fa-calculator me-2"></i>Kalkulator Budget
+                        </h3>
+                        <p class="small text-muted mb-3">Masukkan uang makanmu sekarang untuk melihat semua menu yang masuk budget.</p>
+
+                        <div class="input-group mb-3">
+                            <span class="input-group-text fw-bold bg-warning text-dark border-0">Rp</span>
+                            <input type="number" id="budgetInput" class="form-control" placeholder="Contoh: 15000" min="1000" step="1000">
+                            <button onclick="cekBudget()" class="btn btn-danger px-4 fw-semibold">Cek Menu</button>
+                        </div>
+
+                        <div id="hasilBudget" class="flex-grow-1">
+                            <div class="text-center py-5 text-muted rounded-4 budget-placeholder">
+                                <i class="fa-solid fa-wallet fs-2 mb-2 opacity-50"></i>
+                                <p class="small mb-0">Hasil rekomendasi menu sesuai kantongmu akan muncul di sini.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <div class="fw-bold fs-5 text-warning mb-1">Tel-Eats &bull; Telkom University</div>
+            <p class="small mb-0 opacity-75">Direktori kuliner mahasiswa berbasis survei lapangan.</p>
+        </div>
+    </footer>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="filterDrawer">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold text-danger">
+                <i class="fa-solid fa-sliders me-2"></i>Filter Detail
+            </h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="mb-4">
+                <label class="form-label fw-bold small text-uppercase text-muted">Urutkan</label>
+                <select id="filter-sort" class="form-select">
+                    <option value="default">Default</option>
+                    <option value="distance">Jarak Terdekat</option>
+                    <option value="cheapest">Harga Termurah</option>
+                    <option value="az">Nama (A - Z)</option>
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-bold small text-uppercase text-muted">Zona Area</label>
+                <div class="form-check">
+                    <input class="form-check-input filter-zona" type="checkbox" value="Sukabirus" id="z-sukabirus">
+                    <label class="form-check-label" for="z-sukabirus">Sukabirus</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input filter-zona" type="checkbox" value="Area Tel-U" id="z-telu">
+                    <label class="form-check-label" for="z-telu">Area Tel-U</label>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-bold small text-uppercase text-muted">Kategori Makanan</label>
+                <div class="form-check">
+                    <input class="form-check-input filter-cat" type="checkbox" value="Ayam" id="c-ayam">
+                    <label class="form-check-label" for="c-ayam">Ayam</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input filter-cat" type="checkbox" value="Pecel Lele" id="c-lele">
+                    <label class="form-check-label" for="c-lele">Pecel Lele</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input filter-cat" type="checkbox" value="Nasi Goreng" id="c-nasgor">
+                    <label class="form-check-label" for="c-nasgor">Nasi Goreng</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input filter-cat" type="checkbox" value="Mie & Warkop" id="c-warkop">
+                    <label class="form-check-label" for="c-warkop">Mie & Warkop</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input filter-cat" type="checkbox" value="Soto & Berkuah" id="c-soto">
+                    <label class="form-check-label" for="c-soto">Soto & Berkuah</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input filter-cat" type="checkbox" value="Masakan Padang" id="c-padang">
+                    <label class="form-check-label" for="c-padang">Masakan Padang</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input filter-cat" type="checkbox" value="Ketoprak & Tradisional" id="c-ketoprak">
+                    <label class="form-check-label" for="c-ketoprak">Ketoprak & Tradisional</label>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-bold small text-uppercase text-muted">Rentang Harga Makanan</label>
+                <select id="filter-price" class="form-select">
+                    <option value="all">Semua Harga</option>
+                    <option value="under12">Di bawah Rp 12.000</option>
+                    <option value="12to18">Rp 12.000 - Rp 18.000</option>
+                    <option value="above18">Di atas Rp 18.000</option>
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label fw-bold small text-uppercase text-muted">Fasilitas</label>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="df-open">
+                    <label class="form-check-label" for="df-open">Sedang Buka</label>
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="df-refill">
+                    <label class="form-check-label" for="df-refill">Nasi Unlimited / Refill</label>
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="df-qris">
+                    <label class="form-check-label" for="df-qris">Pembayaran QRIS</label>
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="df-delivery">
+                    <label class="form-check-label" for="df-delivery">Layanan Delivery</label>
+                </div>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="df-wifi">
+                    <label class="form-check-label" for="df-wifi">Free WiFi</label>
+                </div>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button onclick="applyDetailFilters()" class="btn btn-danger rounded-pill fw-semibold" data-bs-dismiss="offcanvas">Terapkan Filter</button>
+                <button onclick="resetAllFilters()" class="btn btn-outline-secondary rounded-pill" data-bs-dismiss="offcanvas">Reset Semua</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="serviceDeskModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold text-danger">
+                        <i class="fa-solid fa-bullhorn me-2"></i>Lapor / Usulkan Warung
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small text-muted">Ada perubahan harga, jam buka, atau rekomendasi warung sekitar Tel-U untuk kami survei?</p>
+                    <form id="serviceDeskForm">
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Jenis Laporan</label>
+                            <select class="form-select" required>
+                                <option value="Usul Warung Baru">Usul Warung Baru untuk Disurvei</option>
+                                <option value="Koreksi Harga / Menu">Koreksi Harga atau Menu</option>
+                                <option value="Perubahan Jam Buka">Perubahan Jam Operasional</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Nama Warung & Lokasi</label>
+                            <input type="text" class="form-control" placeholder="Contoh: Warung Mbak Yanti, Sukapura" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Detail Informasi</label>
+                            <textarea class="form-control" rows="3" placeholder="Tuliskan detail laporan atau usulanmu..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100 rounded-pill fw-semibold">Kirim Laporan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
