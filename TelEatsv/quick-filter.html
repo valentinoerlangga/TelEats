@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Filter | Tel-Eats</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light navbar-editorial sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+                <span class="brand-icon"><i class="fa-solid fa-utensils"></i></span>
+                <span class="brand-wordmark">Tel-Eats</span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto me-lg-3 align-items-lg-center gap-lg-1">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-editorial" href="index.html">Katalog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-editorial active" href="quick-filter.html">Quick Filter</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-editorial" href="explorasi.html">Explorasi</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-editorial" href="index.html#tools-section">Gacha &amp; Budget</a>
+                    </li>
+                </ul>
+                <div class="d-flex mt-2 mt-lg-0">
+                    <button type="button" class="btn btn-report-nav" onclick="handleReportButtonClick()">
+                        <i class="fa-solid fa-bullhorn me-2"></i>Lapor / Usulkan Warung
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-compact hero-compact-sm">
+        <div class="container">
+            <div class="hero-content-wrap">
+                <div class="editorial-eyebrow">QUICK FILTER KURASI</div>
+                <h1 class="hero-title-page mb-2">
+                    Pilih warung berdasarkan kategori &amp; kebutuhanmu.
+                </h1>
+                <p class="hero-subtitle-editorial mb-3">
+                    Pengelompokan otomatis dari katalog Tel-Eats—setiap ada warung atau kategori baru, daftar di halaman ini langsung ikut terbarui.
+                </p>
+                <div id="qf-jump-pills" class="quick-filter-scroll"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-editorial">
+        <section class="container pb-5">
+            <div id="qf-dynamic-sections"></div>
+        </section>
+    </main>
+
+    <footer class="footer-editorial py-4 mt-5">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2">
+                <span class="brand-icon brand-icon-sm"><i class="fa-solid fa-utensils"></i></span>
+                <span class="fw-bold text-dark">Tel-Eats</span>
+                <span class="text-muted small">&bull; Telkom University</span>
+            </div>
+            <p class="small mb-0 text-muted">Direktori kuliner mahasiswa berbasis survei lapangan.</p>
+        </div>
+    </footer>
+    <div class="modal fade" id="serviceDeskModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-3 border-0 shadow">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold text-dark">
+                        <i class="fa-solid fa-bullhorn me-2 text-danger"></i>Lapor / Usulkan Warung
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="small text-muted">Ada perubahan harga, jam buka, atau rekomendasi warung sekitar Tel-U untuk kami survei?</p>
+                    <form id="serviceDeskForm">
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Jenis Laporan</label>
+                            <select id="reportTypeInput" class="form-select" required>
+                                <option value="Usul Warung Baru">Usul Warung Baru untuk Disurvei</option>
+                                <option value="Koreksi Harga / Menu">Koreksi Harga atau Menu</option>
+                                <option value="Perubahan Jam Buka">Perubahan Jam Operasional</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Nama Warung &amp; Lokasi</label>
+                            <input type="text" id="reportWarungInput" class="form-control" placeholder="Contoh: Warung Mbak Yanti, Sukapura" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Detail Informasi</label>
+                            <textarea id="reportDetailInput" class="form-control" rows="3" placeholder="Tuliskan detail laporan atau usulanmu..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-danger w-100 fw-semibold" style="border-radius: 8px;">Kirim Laporan</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="data.js"></script>
+    <script src="quick-filter.js"></script>
+</body>
+</html>
